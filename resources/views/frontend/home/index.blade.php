@@ -1,51 +1,95 @@
-<!DOCTYPE html>
-<html lang="ur" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آپ کا مارکیٹ پلیس</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-            padding: 50px;
-            margin: 0;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-        }
-        p {
-            font-size: 1.2em;
-            opacity: 0.9;
-        }
-        .success {
-            color: #4ade80;
-            font-weight: bold;
-        }
-    </style>
-</head>
-<body>
+<!-- Popular Categories -->
+<section class="categories-section mb-5">
     <div class="container">
-        <h1>🎉 خوش آمدید!</h1>
-        <p>آپ کا مارکیٹ پلیس <span class="success">کامیابی سے انسٹال</span> ہو گیا ہے۔</p>
-        <p>✅ ڈیٹا بیس میں 40 ٹیبلز بن چکی ہیں</p>
-        <p>✅ رولز، کیٹگریز، برانڈز اور ڈیفالٹ ڈیٹا شامل ہو چکا ہے</p>
-        <p>✅ اب آپ ڈیولپمنٹ شروع کر سکتے ہیں</p>
-        <p style="margin-top: 30px; font-size: 0.9em; opacity: 0.7;">وقت: {{ now()->format('h:i A') }}<br>تاریخ: {{ now()->format('d/m/Y') }}</p>
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Popular Categories</h2>
+            <p class="text-muted">Shop from your favorite categories</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+                    <h6>Mobile Phones</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="fas fa-laptop fa-3x text-success mb-3"></i>
+                    <h6>Laptops</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="fas fa-tshirt fa-3x text-warning mb-3"></i>
+                    <h6>Fashion</h6>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="card text-center p-3 shadow-sm">
+                    <i class="fas fa-home fa-3x text-danger mb-3"></i>
+                    <h6>Home & Living</h6>
+                </div>
+            </div>
+        </div>
     </div>
-</body>
-</html>
+</section>
+
+<!-- Featured Products -->
+<section class="featured-products mb-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Featured Products</h2>
+            <p class="text-muted">Check out our best products</p>
+        </div>
+        <div class="row g-4">
+            @for($i=1; $i<=8; $i++)
+            <div class="col-md-3 col-6">
+                <div class="card h-100 shadow-sm">
+                    <img src="https://via.placeholder.com/300x300/{{ rand(111111,999999) }}/ffffff?text=Product+{{ $i }}" class="card-img-top" alt="Product">
+                    <div class="card-body">
+                        <h6 class="card-title">Product {{ $i }}</h6>
+                        <p class="text-muted mb-1"><small>Seller Name</small></p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5 text-primary mb-0">Rs. 1,{{ $i }}99</span>
+                            <span class="badge bg-success">-20%</span>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0">
+                        <button class="btn btn-primary w-100">
+                            <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+            @endfor
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="features-section mb-5 bg-light py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6 text-center">
+                <i class="fas fa-truck fa-3x text-primary mb-3"></i>
+                <h6>Fast Delivery</h6>
+                <small class="text-muted">In 3-5 days</small>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <i class="fas fa-shield-alt fa-3x text-success mb-3"></i>
+                <h6>Secure Payment</h6>
+                <small class="text-muted">100% Secure</small>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <i class="fas fa-undo-alt fa-3x text-warning mb-3"></i>
+                <h6>Return Policy</h6>
+                <small class="text-muted">7 days return</small>
+            </div>
+            <div class="col-md-3 col-6 text-center">
+                <i class="fas fa-headset fa-3x text-danger mb-3"></i>
+                <h6>24/7 Support</h6>
+                <small class="text-muted">Always here to help</small>
+            </div>
+        </div>
+    </div>
+</section>
